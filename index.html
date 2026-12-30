@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ankita Markhedkar | UI/UX Designer &amp; Frontend Developer</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Instrument+Sans:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="bar"></div>
-<div class="wrap">
-<nav><strong>Ankita Markhedkar</strong><div><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+<div class="container">
+<nav class="navbar navbar-expand-md py-3">
+<a class="navbar-brand fw-bold" href="#">Ankita Markhedkar</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse justify-content-end" id="menu"><ul class="navbar-nav gap-md-2"><li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li><li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li><li class="nav-item"><a class="nav-link" href="#education">Education</a></li><li class="nav-item"><a class="nav-link" href="#work">Work</a></li><li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li></ul></div>
+</nav>
 
 <header>
 <span class="doodle" data-speed="-260" style="left:2%;top:10%">&lt;design /&gt;</span>
@@ -39,21 +43,21 @@
 
 <section id="skills">
 <h2>Skills</h2>
-<div class="grid">
-<div class="card"><h3>Teaching</h3><p>Curriculum design, mentoring, project guidance, practical labs</p></div>
-<div class="card"><h3>UI/UX design</h3><p>Figma, Adobe XD, Sketch, wireframing, prototyping, design systems</p></div>
-<div class="card"><h3>Frontend</h3><p>HTML5, CSS3, SCSS, JavaScript, React.js, Angular, Salesforce LWC</p></div>
-<div class="card"><h3>UI frameworks</h3><p>Material UI, Bootstrap, Ant Design, Tailwind CSS, Shadcn/ui, Kendo UI</p></div>
-<div class="card"><h3>AI design tools</h3><p>ChatGPT, Gemini, Midjourney, Adobe Firefly, Canva AI, Figma AI</p></div>
-<div class="card"><h3>Tools</h3><p>Git, GitHub, npm, Jira, Bitbucket, Power BI</p></div>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+<div class="col"><div class="card h-100"><h3>Teaching</h3><p>Curriculum design, mentoring, project guidance, practical labs</p></div></div>
+<div class="col"><div class="card h-100"><h3>UI/UX design</h3><p>Figma, Adobe XD, Sketch, wireframing, prototyping, design systems</p></div></div>
+<div class="col"><div class="card h-100"><h3>Frontend</h3><p>HTML5, CSS3, SCSS, JavaScript, React.js, Angular, Salesforce LWC</p></div></div>
+<div class="col"><div class="card h-100"><h3>UI frameworks</h3><p>Material UI, Bootstrap, Ant Design, Tailwind CSS, Shadcn/ui, Kendo UI</p></div></div>
+<div class="col"><div class="card h-100"><h3>AI design tools</h3><p>ChatGPT, Gemini, Midjourney, Adobe Firefly, Canva AI, Figma AI</p></div></div>
+<div class="col"><div class="card h-100"><h3>Tools</h3><p>Git, GitHub, npm, Jira, Bitbucket, Power BI</p></div></div>
 </div>
 </section>
 
 <section id="education">
 <h2>Education and publications</h2>
-<div class="flips">
-<button class="flip" aria-pressed="false"><span><span class="face"><b>M.Tech</b>Computer Science<small>Tap to see score</small></span><span class="face back"><b>7.9</b>CGPA<small>RGPV University, Bhopal</small></span></span></button>
-<button class="flip" aria-pressed="false"><span><span class="face"><b>B.E.</b>Computer Science<small>Tap to see score</small></span><span class="face back"><b>76.06%</b>Aggregate<small>RGPV University, Bhopal</small></span></span></button>
+<div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+<div class="col"><button class="flip w-100" aria-pressed="false"><span><span class="face"><b>M.Tech</b>Computer Science<small>Tap to see score</small></span><span class="face back"><b>7.9</b>CGPA<small>RGPV University, Bhopal</small></span></span></button></div>
+<div class="col"><button class="flip w-100" aria-pressed="false"><span><span class="face"><b>B.E.</b>Computer Science<small>Tap to see score</small></span><span class="face back"><b>76.06%</b>Aggregate<small>RGPV University, Bhopal</small></span></span></button></div>
 </div>
 <details><summary>A Survey on Map Reduce Algorithm for Big Data Analysis using Hadoop, Pig and Hive Utility Tools</summary><p>A. Kadre and S.R. Yadav. IJCSE, Vol. 3, Issue 10, October 2015. E-ISSN 2347-2693. Paper ID IJCSE-01354.</p></details>
 <details><summary>A Study of Performance Enhancement of Map-Reduce Algorithm for Flight Data Analysis using Hadoop and Utility Tools</summary><p>A. Kadre. IJITE, Vol. 12, No. 2, December 2015. ISSN 2395-2946.</p></details>
@@ -61,67 +65,60 @@
 
 <section id="work">
 <h2>All projects</h2>
-<div class="tabs"><button data-f="all" aria-pressed="true">All</button><button data-f="fintech" aria-pressed="false">Fintech &amp; AI</button><button data-f="brand" aria-pressed="false">Brand &amp; UI kits</button><button data-f="web" aria-pressed="false">Web</button><button data-f="enterprise" aria-pressed="false">Enterprise</button></div>
-<div class="grid">
-<article class="card" data-cat="fintech">
+<div class="tabs"><button class="btn btn-outline-warning rounded-pill" data-f="all" aria-pressed="true">All</button><button class="btn btn-outline-warning rounded-pill" data-f="fintech" aria-pressed="false">Fintech &amp; AI</button><button class="btn btn-outline-warning rounded-pill" data-f="brand" aria-pressed="false">Brand &amp; UI kits</button><button class="btn btn-outline-warning rounded-pill" data-f="web" aria-pressed="false">Web</button><button class="btn btn-outline-warning rounded-pill" data-f="enterprise" aria-pressed="false">Enterprise</button></div>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+<div class="col"><article class="card h-100" data-cat="fintech">
 <button class="shot" aria-label="Preview Trade Wave Financial"><span>Trade Wave Financial</span><img src="images/tradewave.png" alt="" onerror="this.remove()"></button>
 <h3>Trade Wave Financial</h3><p>Finance management platform with real-time data visualisation for wealth management.</p><a href="https://www.figma.com/design/fqm7TiysTCwcxQjJQRfog6/Ankita-Community?node-id=2006-2813&amp;t=V1sdWir9sAAEEM2H-1" target="_blank" rel="noopener">View on Figma</a>
-</article>
-<article class="card" data-cat="fintech">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="fintech">
 <button class="shot" aria-label="Preview MF Einstein"><span>MF Einstein</span><img src="images/Mfeinstein.png" alt="" onerror="this.remove()"></button>
 <h3>MF Einstein</h3><p>Intelligent finance platform with wealth tools and real-time analytics.</p><a href="https://www.figma.com/design/nXeOLgC6LNIhRJT1XGxFer/Einstein?node-id=1-11877&amp;t=foiJE7749D5cBmQg-1" target="_blank" rel="noopener">View on Figma</a>
-</article>
-<article class="card" data-cat="brand">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="brand">
 <button class="shot" aria-label="Preview Login/Signup Kit"><span>Login/Signup Kit</span><img src="images/Loginkit.png" alt="" onerror="this.remove()"></button>
 <h3>Login/Signup Kit</h3><p>Authentication UI kit with multiple design variations and smooth flows.</p><a href="https://www.figma.com/design/fqm7TiysTCwcxQjJQRfog6/Ankita-Community?node-id=2011-48083&amp;t=V1sdWir9sAAEEM2H-1" target="_blank" rel="noopener">View on Figma</a>
-</article>
-<article class="card" data-cat="brand">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="brand">
 <button class="shot" aria-label="Preview Brandkit"><span>Brandkit</span><img src="images/brandkit.png" alt="" onerror="this.remove()"></button>
 <h3>Brandkit</h3><p>Brand identity system with guidelines and an asset library.</p><a href="https://www.figma.com/design/fqm7TiysTCwcxQjJQRfog6/Ankita-Community?node-id=2011-48083&amp;t=V1sdWir9sAAEEM2H-1" target="_blank" rel="noopener">View on Figma</a>
-</article>
-<article class="card" data-cat="web">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="web">
 <button class="shot" aria-label="Preview Turmeon"><span>Turmeon</span><img src="images/Turmeon.png" alt="" onerror="this.remove()"></button>
 <h3>Turmeon</h3><p>E-commerce platform with a seamless shopping experience.</p><a href="https://turmeon.com/en/homepage/" target="_blank" rel="noopener">Visit site</a>
-</article>
-<article class="card" data-cat="web">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="web">
 <button class="shot" aria-label="Preview Agecco"><span>Agecco</span><img src="images/agecco.png" alt="" onerror="this.remove()"></button>
 <h3>Agecco</h3><p>Corporate site with clean navigation for industrial solutions.</p><a href="http://www.ageco.in/" target="_blank" rel="noopener">Visit site</a>
-</article>
-<article class="card" data-cat="web">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="web">
 <button class="shot" aria-label="Preview Khilona Express"><span>Khilona Express</span><img src="images/khilona.png" alt="" onerror="this.remove()"></button>
 <h3>Khilona Express</h3><p>Toy marketplace with an engaging interface and smooth checkout.</p><a href="https://www.khilonaexpress.com/" target="_blank" rel="noopener">Visit site</a>
-</article>
-<article class="card" data-cat="web">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="web">
 <button class="shot" aria-label="Preview Safetech Systems"><span>Safetech Systems</span><img src="images/Safetech.png" alt="" onerror="this.remove()"></button>
 <h3>Safetech Systems</h3><p>Security solutions website with a full service showcase.</p><a href="https://www.safetechsystems.in/" target="_blank" rel="noopener">Visit site</a>
-</article>
-<article class="card" data-cat="enterprise">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="enterprise">
 <button class="shot" aria-label="Preview T-Mobile &amp; CardBench"><span>T-Mobile &amp; CardBench</span><img src="images/tmobile.png" alt="" onerror="this.remove()"></button>
 <h3>T-Mobile &amp; CardBench</h3><p>Enterprise telecom platform with fast interfaces and modern CSS architecture.</p><small>Enterprise engagement</small>
-</article>
-<article class="card" data-cat="web">
+</article></div>
+<div class="col"><article class="card h-100" data-cat="web">
 <button class="shot" aria-label="Preview 3SC Solutions"><span>3SC Solutions</span><img src="images/3SC.png" alt="" onerror="this.remove()"></button>
 <h3>3SC Solutions</h3><p>Optimised corporate website with better performance and user experience.</p><a href="https://3scsolution.com/" target="_blank" rel="noopener">Visit site</a>
-</article>
+</article></div>
 </div>
 </section>
 
 <footer id="contact">
 <h2>Let’s talk</h2>
-<div class="contact">
-<div class="ways">
-<button data-copy="ankitamarkhedkar@gmail.com"><small>Email, tap to copy</small>ankitamarkhedkar@gmail.com</button>
-<a href="tel:+919893490329"><small>Phone</small>+91 98934 90329</a>
-<a href="https://www.behance.net/ankitamarkhed" target="_blank" rel="noopener"><small>Portfolio</small>Behance</a>
-<p>Indore, Madhya Pradesh</p>
+<div class="row row-cols-1 row-cols-md-2 g-3">
+<div class="col"><button class="way" data-copy="ankitamarkhedkar@gmail.com"><small>Email, tap to copy</small>ankitamarkhedkar@gmail.com</button></div>
+<div class="col"><a class="way" href="tel:+919893490329"><small>Phone</small>+91 98934 90329</a></div>
+<div class="col"><a class="way" href="https://www.behance.net/ankitamarkhed" target="_blank" rel="noopener"><small>Portfolio</small>Behance</a></div>
+<div class="col"><div class="way"><small>Location</small>Indore, Madhya Pradesh</div></div>
 </div>
-<form id="mail">
-<label>Your name<input name="who" required></label>
-<label>Message<textarea name="msg" rows="5" required></textarea></label>
-<button>Open in email app</button>
-<p role="status" id="note"></p>
-</form>
-</div>
+<p class="mt-3" role="status" id="note"></p>
 </footer>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -129,6 +126,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <dialog id="view"><button class="x" aria-label="Close">&times;</button><div class="shot"></div><h3></h3><p></p><div class="act"><button data-step="-1">Previous</button><span></span><button data-step="1">Next</button></div></dialog>
 <div id="dot" aria-hidden="true">View</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
