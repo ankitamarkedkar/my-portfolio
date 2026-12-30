@@ -78,6 +78,79 @@ if (window.gsap && window.ScrollTrigger && !still) {
       trigger: '#experience', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true}});
     return () => list.style.overflow = '';
   });
-  document.querySelectorAll('#skills .card, #work .card').forEach(el => gsap.from(el, {
+  document.querySelectorAll('#skills .card').forEach(el => gsap.from(el, {
     y: 50, opacity: 0, duration: .7, scrollTrigger: {trigger: el, start: 'top 92%', once: true}}));
+}
+
+// Projects: filter, preview popup, tilt and cursor bubble
+const cards = [...document.querySelectorAll('#work .card')];
+const view = document.getElementById('view');
+const dot = document.getElementById('dot');
+let current;
+
+document.querySelector('.tabs').addEventListener('click', e => {
+  const tab = e.target.closest('button');
+  if (!tab) return;
+  e.currentTarget.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === tab));
+  cards.forEach(c => c.hidden = tab.dataset.f !== 'all' && c.dataset.cat !== tab.dataset.f);
+  if (window.gsap && !still) gsap.fromTo(cards.filter(c => !c.hidden),
+    {opacity: 0, scale: .85}, {opacity: 1, scale: 1, stagger: .06});
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+});
+
+function show(card) {
+  current = card;
+  dot.classList.remove('on');
+  view.querySelector('.shot').innerHTML = card.querySelector('.shot').innerHTML;
+  view.querySelector('h3').textContent = card.querySelector('h3').textContent;
+  view.querySelector('p').textContent = card.querySelector('p').textContent;
+  const link = card.querySelector('a, small');
+  view.querySelector('.act span').replaceChildren(link.cloneNode(true));
+  if (!view.open) view.showModal();
+}
+function step(n) {
+  const list = cards.filter(c => !c.hidden);
+  show(list[(list.indexOf(current) + n + list.length) % list.length]);
+}
+view.querySelector('.x').onclick = () => view.close();
+view.querySelectorAll('[data-step]').forEach(b => b.onclick = () => step(+b.dataset.step));
+view.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+});
+
+const fine = matchMedia('(pointer: fine)').matches && !still;
+cards.forEach(card => {
+  const shot = card.querySelector('.shot');
+  shot.onclick = () => show(card);
+  if (!fine) return;
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    card.style.setProperty('--mx', x + 'px');
+    card.style.setProperty('--my', y + 'px');
+    card.style.translate = '0 -6px';
+    card.style.rotate = `${.5 - y / r.height} ${x / r.width - .5} 0 7deg`;
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+    dot.classList.toggle('on', shot.contains(e.target));
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.translate = card.style.rotate = '';
+    dot.classList.remove('on');
+  });
+});
+
+// Count-up numbers
+if (!still) {
+  const seen = new IntersectionObserver(list => list.forEach(({isIntersecting, target}) => {
+    if (!isIntersecting) return;
+    seen.unobserve(target);
+    const start = performance.now();
+    requestAnimationFrame(function tick(now) {
+      const p = Math.max(0, Math.min((now - start) / 1200, 1));
+      target.textContent = Math.round(p * target.dataset.n);
+      if (p < 1) requestAnimationFrame(tick);
+    });
+  }));
+  document.querySelectorAll('[data-n]').forEach(n => seen.observe(n));
 }
