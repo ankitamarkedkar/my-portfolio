@@ -154,3 +154,26 @@ if (!still) {
   }));
   document.querySelectorAll('[data-n]').forEach(n => seen.observe(n));
 }
+
+// Education flip cards (tap or keyboard)
+document.querySelectorAll('.flip').forEach(f => f.onclick = () =>
+  f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true'));
+
+// Contact: copy email, and write a message in the visitor's email app
+const note = document.getElementById('note');
+document.querySelector('[data-copy]').onclick = async e => {
+  const mail = e.currentTarget.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(mail);
+    note.textContent = 'Email address copied';
+  } catch {
+    note.textContent = 'Could not copy. Email: ' + mail;
+  }
+};
+document.getElementById('mail').onsubmit = e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  location.href = 'mailto:ankitamarkhedkar@gmail.com?subject=' +
+    encodeURIComponent('Portfolio message from ' + data.get('who')) +
+    '&body=' + encodeURIComponent(data.get('msg'));
+};
