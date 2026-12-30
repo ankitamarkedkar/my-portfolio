@@ -48,13 +48,14 @@
 </div>
 </section>
 
-<section>
+<section id="education">
 <h2>Education and publications</h2>
-<div class="grid">
-<div class="card"><h3>M.Tech, Computer Science</h3><p>RGPV, Bhopal. CGPA 7.9</p></div>
-<div class="card"><h3>B.E., Computer Science</h3><p>RGPV, Bhopal. 76.06%</p></div>
-<div class="card"><h3>Publications</h3><ul><li>A Survey on Map Reduce Algorithm for Big Data Analysis using Hadoop, Pig and Hive Utility Tools. IJCSE, Oct 2015</li><li>A Study of Performance Enhancement of Map-Reduce Algorithm for Flight Data Analysis using Hadoop and Utility Tools. IJITE, Dec 2015</li></ul></div>
+<div class="flips">
+<button class="flip" aria-pressed="false"><span><span class="face"><b>M.Tech</b>Computer Science<small>Tap to see score</small></span><span class="face back"><b>7.9</b>CGPA<small>RGPV University, Bhopal</small></span></span></button>
+<button class="flip" aria-pressed="false"><span><span class="face"><b>B.E.</b>Computer Science<small>Tap to see score</small></span><span class="face back"><b>76.06%</b>Aggregate<small>RGPV University, Bhopal</small></span></span></button>
 </div>
+<details><summary>A Survey on Map Reduce Algorithm for Big Data Analysis using Hadoop, Pig and Hive Utility Tools</summary><p>A. Kadre and S.R. Yadav. IJCSE, Vol. 3, Issue 10, October 2015. E-ISSN 2347-2693. Paper ID IJCSE-01354.</p></details>
+<details><summary>A Study of Performance Enhancement of Map-Reduce Algorithm for Flight Data Analysis using Hadoop and Utility Tools</summary><p>A. Kadre. IJITE, Vol. 12, No. 2, December 2015. ISSN 2395-2946.</p></details>
 </section>
 
 <section id="work">
@@ -105,8 +106,21 @@
 </section>
 
 <footer id="contact">
-<h2>Contact</h2>
-<p><a href="mailto:ankitamarkhedkar@gmail.com">ankitamarkhedkar@gmail.com</a><br><a href="tel:+919893490329">+91 98934 90329</a><br>Indore, Madhya Pradesh<br><a href="https://www.behance.net/ankitamarkhed" target="_blank" rel="noopener">Behance portfolio</a></p>
+<h2>Let’s talk</h2>
+<div class="contact">
+<div class="ways">
+<button data-copy="ankitamarkhedkar@gmail.com"><small>Email, tap to copy</small>ankitamarkhedkar@gmail.com</button>
+<a href="tel:+919893490329"><small>Phone</small>+91 98934 90329</a>
+<a href="https://www.behance.net/ankitamarkhed" target="_blank" rel="noopener"><small>Portfolio</small>Behance</a>
+<p>Indore, Madhya Pradesh</p>
+</div>
+<form id="mail">
+<label>Your name<input name="who" required></label>
+<label>Message<textarea name="msg" rows="5" required></textarea></label>
+<button>Open in email app</button>
+<p role="status" id="note"></p>
+</form>
+</div>
 </footer>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
