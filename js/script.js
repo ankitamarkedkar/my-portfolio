@@ -92,8 +92,8 @@ document.querySelector('.tabs').addEventListener('click', e => {
   const tab = e.target.closest('button');
   if (!tab) return;
   e.currentTarget.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === tab));
-  cards.forEach(c => c.hidden = tab.dataset.f !== 'all' && c.dataset.cat !== tab.dataset.f);
-  if (window.gsap && !still) gsap.fromTo(cards.filter(c => !c.hidden),
+  cards.forEach(c => c.parentElement.hidden = tab.dataset.f !== 'all' && c.dataset.cat !== tab.dataset.f);
+  if (window.gsap && !still) gsap.fromTo(cards.filter(c => !c.parentElement.hidden),
     {opacity: 0, scale: .85}, {opacity: 1, scale: 1, stagger: .06});
   if (window.ScrollTrigger) ScrollTrigger.refresh();
 });
@@ -109,7 +109,7 @@ function show(card) {
   if (!view.open) view.showModal();
 }
 function step(n) {
-  const list = cards.filter(c => !c.hidden);
+  const list = cards.filter(c => !c.parentElement.hidden);
   show(list[(list.indexOf(current) + n + list.length) % list.length]);
 }
 view.querySelector('.x').onclick = () => view.close();
@@ -159,7 +159,7 @@ if (!still) {
 document.querySelectorAll('.flip').forEach(f => f.onclick = () =>
   f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true'));
 
-// Contact: copy email, and write a message in the visitor's email app
+// Contact: copy email
 const note = document.getElementById('note');
 document.querySelector('[data-copy]').onclick = async e => {
   const mail = e.currentTarget.dataset.copy;
@@ -170,10 +170,7 @@ document.querySelector('[data-copy]').onclick = async e => {
     note.textContent = 'Could not copy. Email: ' + mail;
   }
 };
-document.getElementById('mail').onsubmit = e => {
-  e.preventDefault();
-  const data = new FormData(e.target);
-  location.href = 'mailto:ankitamarkhedkar@gmail.com?subject=' +
-    encodeURIComponent('Portfolio message from ' + data.get('who')) +
-    '&body=' + encodeURIComponent(data.get('msg'));
-};
+
+// Close the mobile menu after choosing a link
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () =>
+  bootstrap.Collapse.getInstance(document.getElementById('menu'))?.hide()));
